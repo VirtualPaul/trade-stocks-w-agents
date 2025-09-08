@@ -3,7 +3,7 @@ import asyncio
 import json
 import logging
 import datetime
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 from app import process_chat_message_sync
 from galileo.datasets import get_dataset
 from galileo.experiments import run_experiment
@@ -14,7 +14,10 @@ logging.basicConfig(level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
 # Load environment variables
-load_dotenv()
+# 1) load global/shared first
+load_dotenv(os.path.expanduser("~/.config/secrets/myapps.env"), override=False)
+# 2) then load per-app .env (if present) to override selectively
+load_dotenv(find_dotenv(usecwd=True), override=True)
 
 os.environ["GALILEO_API_KEY"] = st.secrets["galileo_api_key"]
 os.environ["GALILEO_PROJECT"] = st.secrets["galileo_project"]

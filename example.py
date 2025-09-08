@@ -3,11 +3,14 @@ import json
 import logging
 from typing import List, Dict, Any
 import os
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 from app import process_chat_message, initialize_galileo_logger
 
 # Load environment variables from .env file
-load_dotenv()
+# 1) load global/shared first
+load_dotenv(os.path.expanduser("~/.config/secrets/myapps.env"), override=False)
+# 2) then load per-app .env (if present) to override selectively
+load_dotenv(find_dotenv(usecwd=True), override=True)
 
 # Configure logging
 logging.basicConfig(level=logging.WARN)

@@ -3,12 +3,15 @@ import os
 import time
 from datetime import datetime
 import logging
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 from galileo import galileo_context
 from galileo.datasets import get_dataset
 from galileo.experiments import run_experiment
 
-load_dotenv()
+# 1) load global/shared first
+load_dotenv(os.path.expanduser("~/.config/secrets/myapps.env"), override=False)
+# 2) then load per-app .env (if present) to override selectively
+load_dotenv(find_dotenv(usecwd=True), override=True)
 
 logger_debug = logging.getLogger(__name__)
 
